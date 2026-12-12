@@ -663,6 +663,7 @@ def render_frame(scale=1):
   var q = new URLSearchParams(location.search);
   var f = document.getElementById('f');
   f.src = q.get('p') || '/sample-01/';
+  f.src += (f.src.indexOf('?') > -1 ? '&' : '?') + 'v=' + Date.now();
   var h = parseInt(q.get('h') || '4200', 10);
   f.height = h;
   f.style.height = (h * ZOOM) + 'px';
