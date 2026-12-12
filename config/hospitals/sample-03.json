@@ -264,7 +264,7 @@
     "sample": true
   },
   "photos": {
-    "hero": "/img/space-green.jpg",
+    "hero": "/img/space-tree.jpg",
     "items": [
       {
         "name": "진료실",
@@ -279,7 +279,7 @@
       {
         "name": "치료실",
         "desc": "침·뜸, 커튼 분리",
-        "img": "/img/space-tree.jpg"
+        "img": "/img/space-waiting.jpg"
       }
     ]
   }
