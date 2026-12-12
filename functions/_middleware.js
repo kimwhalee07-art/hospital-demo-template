@@ -86,7 +86,7 @@ function expiredPage(name) {
 <body>
   <div class="card">
     <div class="mark"><svg viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 0 1 12 0v3"/><rect x="4.5" y="11" width="15" height="9.5" rx="2.4"/></svg></div>
-    <p class="eyebrow">Preview expired</p>
+    <p class="eyebrow">미리보기 종료</p>
     <h1>이 시안은 48시간<br>미리보기였습니다</h1>
     <p>정식 홈페이지로 열려면 아래로 연락 주세요. 같은 정보로 다시 시안을 만들어 드립니다.</p>
     <ul>
