@@ -190,14 +190,12 @@
       "pending": true
     },
     {
-      "value": "○○분",
-      "label": "1인 진료 시간",
-      "pending": true
+      "value": "10명",
+      "label": "의료진"
     },
     {
-      "value": "○○실",
-      "label": "침 치료실",
-      "pending": true
+      "value": "6개",
+      "label": "진료과목"
     }
   ],
   "philosophy": {
@@ -206,7 +204,7 @@
       "증상이 생긴 생활 습관부터 함께 살펴봅니다.",
       "치료 계획은 환자분과 상의해 정합니다."
     ],
-    "sign": "○○한의원 원장 (성명 등록 대기)"
+    "sign": "○○한의원 대표원장"
   },
   "facilities": [
     {
