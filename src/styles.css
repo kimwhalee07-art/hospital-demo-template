@@ -286,7 +286,7 @@ table { border-collapse: collapse; width: 100%; }
   letter-spacing: -.04em; color: var(--primary);
 }
 .strip span { display: block; margin-top: 5px; font-size: 11.5px; color: var(--ink-muted); letter-spacing: -.01em; }
-.strip .pending b { color: #A9B6BE; font-size: 19px; }
+.strip .pending b { color: #8595A0; font-size: 19px; font-weight: 600; }
 .strip .pending em {
   display: inline-block; margin-top: 5px; font-style: normal; font-size: 9.5px;
   letter-spacing: .02em; color: var(--warn);
@@ -582,7 +582,7 @@ footer .copy { margin-top: 16px; font-size: 10.5px; color: rgba(255,255,255,.34)
   .hero h1 { font-size: 42px; line-height: 1.26; max-width: 15em; }
   .hero-sub { font-size: 15px; }
   .hero-cta { grid-template-columns: 190px 170px; margin-top: 26px; }
-  .hours-wrap { margin-top: -88px; max-width: 760px; margin-left: auto; margin-right: auto; }
+  .hours-wrap { margin-top: 40px; max-width: 760px; margin-left: auto; margin-right: auto; }
   .hours-card { padding: 22px 24px 18px; }
   .hours-table { font-size: 13px; }
   .hours-table th.rowlabel { width: 66px; font-size: 12px; }
