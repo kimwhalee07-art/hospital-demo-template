@@ -159,8 +159,8 @@ table { border-collapse: collapse; width: 100%; }
 .hero-media::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(8,20,26,.55) 0%, rgba(8,20,26,.10) 38%, rgba(8,20,26,.55) 72%, rgba(8,20,26,.92) 100%),
-    linear-gradient(90deg, rgba(8,20,26,.72) 0%, rgba(8,20,26,.18) 62%, rgba(8,20,26,.35) 100%);
+    linear-gradient(180deg, rgba(8,20,26,.30) 0%, rgba(8,20,26,.04) 34%, rgba(8,20,26,.42) 70%, rgba(8,20,26,.86) 100%),
+    linear-gradient(90deg, rgba(8,20,26,.66) 0%, rgba(8,20,26,.14) 58%, rgba(8,20,26,.26) 100%);
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
