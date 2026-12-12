@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>병원 홈페이지 데모 — 컷포인트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0B1216;color:#EAF0F3;font-family:"Pretendard Variable",Pretendard,-apple-system,"Noto Sans KR",sans-serif;
+       -webkit-font-smoothing:antialiased;padding:56px 24px 80px}
+  .wrap{max-width:1000px;margin:0 auto}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  h1{font-size:26px;letter-spacing:-.03em;margin:0;font-weight:700}
+  .sub{color:#8A9AA5;font-size:13px;line-height:1.7;margin:10px 0 34px;max-width:64ch}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .g-card{background:#111B21;border:1px solid #1E2B33;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;
+          transition:transform .2s ease,border-color .2s ease}
+  .g-card:hover{transform:translateY(-3px);border-color:#33474F}
+  .g-thumb{height:170px;background-size:cover;background-position:center}
+  .g-body{padding:16px 18px 18px;display:grid;gap:5px}
+  .g-type{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .g-body b{font-size:17px;letter-spacing:-.02em}
+  .g-tag{font-size:12.5px;color:#93A4AE}
+  .g-url{font-size:11.5px;color:#5E707A;margin-top:6px;font-variant-numeric:tabular-nums}
+  .note{margin-top:34px;padding:16px 18px;border:1px solid #1E2B33;border-radius:12px;background:#0F171C;
+        color:#93A4AE;font-size:12.5px;line-height:1.8}
+  .note b{color:#CFE0E8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>병원 홈페이지 데모</h1><span style="color:#5E707A;font-size:12px">컷포인트 · 내부 확인용</span></div>
+  <p class="sub">동네의원 1페이지 시안 3종(내과·치과·한의원). 390px 모바일 기준으로 만들었고,
+     상단 워터마크 · 버튼 잠금 · 48시간 만료가 걸려 있습니다. 실제 병원에 보낼 때는 상호·주소·전화·진료시간만 바꾸면 됩니다.</p>
+  <div class="grid">
+    <a class="g-card" href="/sample-01/">
+      <div class="g-thumb" style="background-image:url('/img/hero-internal-wide.jpg')"></div>
+      <div class="g-body">
+        <span class="g-type" style="color:#0B4F6C">내과·가정의학과</span>
+        <b>○○내과의원</b>
+        <span class="g-tag">진료시간·오시는 길·비급여 진료비를 한 페이지에. 상호와 정보는 전달받은 뒤 바로 반영됩니다.</span>
+        <span class="g-url">/sample-01</span>
+      </div>
+    </a>
+    <a class="g-card" href="/sample-02/">
+      <div class="g-thumb" style="background-image:url('/img/hero-dental-wide.jpg')"></div>
+      <div class="g-body">
+        <span class="g-type" style="color:#1D6FB8">치과</span>
+        <b>○○치과의원</b>
+        <span class="g-tag">진료시간·오시는 길·비급여 진료비를 한 페이지에. 상호와 정보는 전달받은 뒤 바로 반영됩니다.</span>
+        <span class="g-url">/sample-02</span>
+      </div>
+    </a>
+    <a class="g-card" href="/sample-03/">
+      <div class="g-thumb" style="background-image:url('/img/hero-hanbang-wide.jpg')"></div>
+      <div class="g-body">
+        <span class="g-type" style="color:#5F6D43">한의원</span>
+        <b>○○한의원</b>
+        <span class="g-tag">진료시간·오시는 길·비급여 진료비를 한 페이지에. 상호와 정보는 전달받은 뒤 바로 반영됩니다.</span>
+        <span class="g-url">/sample-03</span>
+      </div>
+    </a>
+  </div>
+  <div class="note">
+    <b>만료 확인:</b> <code>/sample-01/?expired=1</code> 로 접속하면 만료 화면을 볼 수 있습니다.<br>
+    <b>안내:</b> 모든 시안은 예시 데이터입니다. 의료법 제56·57조에 따라 치료 후기·전후 사진·비급여 할인·최상급 표현은 넣지 않았습니다.
+  </div>
+</div>
+</body>
+</html>
