@@ -674,6 +674,33 @@ def render_frame(scale=1):
 </html>'''.replace('WIDTH', str(w)).replace('ZOOM', z)
 
 
+def render_mframe(scale=2):
+    """실제 390x844 모바일 뷰포트 프레임 — position:fixed CTA/모달 확인용."""
+    z = str(scale)
+    return '''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>모바일 뷰포트 미리보기</title>
+<style>
+  html,body{margin:0;background:#dfe6ea;font-family:-apple-system,sans-serif}
+  .stage{width:390px;height:844px;margin:16px auto 0;transform:scale(ZOOM);transform-origin:top center}
+  iframe{width:390px;height:844px;border:0;background:#fff;border-radius:14px;
+         box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<div class="stage"><iframe id="f" title="모바일 미리보기"></iframe></div>
+<script>
+  var f = document.getElementById('f');
+  f.src = '/sample-01/?v=' + Date.now();
+</script>
+</body>
+</html>'''.replace('ZOOM', z)
+
+
 def render_404():
     return '''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
@@ -752,6 +779,9 @@ def build(only=None):
         json.dump(samples, f, ensure_ascii=False, indent=2)
 
     os.makedirs(os.path.join(DIST, "qa", "zoom"), exist_ok=True)
+    os.makedirs(os.path.join(DIST, "qa", "m"), exist_ok=True)
+    with open(os.path.join(DIST, "qa", "m", "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_mframe(2))
     with open(os.path.join(DIST, "qa", "zoom", "index.html"), "w", encoding="utf-8") as f:
         f.write(render_frame(2))
     os.makedirs(os.path.join(DIST, "qa"), exist_ok=True)
