@@ -665,6 +665,19 @@ def render_frame():
 </html>'''
 
 
+def render_404():
+    return '''<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>페이지를 찾을 수 없습니다</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B1216;color:#EAF0F3;
+font-family:-apple-system,"Noto Sans KR",sans-serif;text-align:center;padding:24px}
+a{color:#7FE3C0;text-decoration:none;font-size:14px;border-bottom:1px solid rgba(127,227,192,.4);padding-bottom:2px}
+h1{font-size:20px;margin:0 0 10px}p{color:#8A9AA5;font-size:13.5px;margin:0 0 22px}</style></head>
+<body><div><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 만료된 시안입니다.</p><a href="/">데모 목록으로</a></div></body></html>'''
+
+
 def build(only=None):
     with open(os.path.join(SRC, "styles.css"), encoding="utf-8") as f:
         css = f.read()
@@ -729,8 +742,12 @@ def build(only=None):
     with open(os.path.join(DIST, "_samples.json"), "w", encoding="utf-8") as f:
         json.dump(samples, f, ensure_ascii=False, indent=2)
 
-    with open(os.path.join(DIST, "frame.html"), "w", encoding="utf-8") as f:
+    os.makedirs(os.path.join(DIST, "qa"), exist_ok=True)
+    with open(os.path.join(DIST, "qa", "index.html"), "w", encoding="utf-8") as f:
         f.write(render_frame())
+
+    with open(os.path.join(DIST, "404.html"), "w", encoding="utf-8") as f:
+        f.write(render_404())
 
     # 함수에서 쓸 만료 목록 생성
     gen = os.path.join(ROOT, "functions", "_samples.generated.js")
