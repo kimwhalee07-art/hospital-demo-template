@@ -572,6 +572,7 @@ footer .copy { margin-top: 16px; font-size: 10.5px; color: rgba(255,255,255,.34)
 /* ---------- desktop ---------- */
 @media (min-width: 760px) {
   :root { --pad: 40px; }
+  .site-head { padding-left: max(var(--pad), calc((100% - var(--maxw)) / 2)); padding-right: max(var(--pad), calc((100% - var(--maxw)) / 2)); }
   .nav-panel { display: none; }
   .hours-table .t1 { display: inline; font-size: 13px; }
   .hours-table .t2 { display: inline; font-size: 13px; color: var(--ink); }
