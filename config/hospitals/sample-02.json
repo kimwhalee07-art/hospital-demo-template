@@ -3,7 +3,7 @@
   "slug": "sample-02",
   "name": "○○치과의원",
   "nameEn": "DENTAL CLINIC",
-  "tagline": "진료시간, 오시는 길, 진료비를 한 페이지에 정리했습니다.",
+  "tagline": "진료시간과 오시는 길, 의료진을 한 페이지에 정리했습니다.",
   "heroLine1": "○○동에서 ○○년,",
   "heroLine2": "치과 전문의가 직접 진료합니다",
   "typeLabel": "치과",
@@ -51,8 +51,104 @@
   "lastEntry": "진료 종료 10분 전까지 접수합니다",
   "doctors": [
     {
-      "pending": true,
-      "reason": "원장님 이름·약력·사진을 받으면 10분 안에 반영됩니다."
+      "name": "오세훈",
+      "role": "대표원장",
+      "specialty": "치과보철과",
+      "career": [
+        "○○대 치대 졸업",
+        "대한치과보철학회 정회원"
+      ],
+      "img": "/img/doc-01.jpg"
+    },
+    {
+      "name": "크리스티아누 호날두",
+      "role": "부원장",
+      "specialty": "치과교정과",
+      "career": [
+        "○○대 치대 졸업",
+        "교정과 전공"
+      ],
+      "img": "/img/doc-02.jpg"
+    },
+    {
+      "name": "손흥민",
+      "role": "진료과장",
+      "specialty": "치과보존과",
+      "career": [
+        "○○대 치대 졸업",
+        "보존과 전공"
+      ],
+      "img": "/img/doc-03.jpg"
+    },
+    {
+      "name": "유재석",
+      "role": "진료부장",
+      "specialty": "구강악안면외과",
+      "career": [
+        "○○대 치대 졸업",
+        "구강악안면외과 전공"
+      ],
+      "img": "/img/doc-04.jpg"
+    },
+    {
+      "name": "이강인",
+      "role": "전문의",
+      "specialty": "소아치과",
+      "career": [
+        "○○대 치대 졸업",
+        "소아치과 전공"
+      ],
+      "img": "/img/doc-05.jpg"
+    },
+    {
+      "name": "이상혁",
+      "role": "전문의",
+      "specialty": "치주과",
+      "career": [
+        "○○대 치대 졸업",
+        "치주과 전공"
+      ],
+      "img": "/img/doc-06.jpg"
+    },
+    {
+      "name": "김연아",
+      "role": "전문의",
+      "specialty": "치과교정과",
+      "career": [
+        "○○대 치대 졸업",
+        "교정과 전공"
+      ],
+      "img": "/img/doc-07.jpg"
+    },
+    {
+      "name": "박지성",
+      "role": "전문의",
+      "specialty": "치과보철과",
+      "career": [
+        "○○대 치대 졸업",
+        "보철과 전공"
+      ],
+      "img": "/img/doc-08.jpg"
+    },
+    {
+      "name": "차은우",
+      "role": "전문의",
+      "specialty": "심미치과",
+      "career": [
+        "○○대 치대 졸업",
+        "심미치료 담당"
+      ],
+      "img": "/img/doc-09.jpg"
+    },
+    {
+      "name": "백종원",
+      "role": "진료의",
+      "specialty": "예방치과",
+      "career": [
+        "○○대 치대 졸업",
+        "예방치료 담당"
+      ],
+      "img": "/img/doc-10.jpg"
     }
   ],
   "specialties": [
@@ -129,33 +225,6 @@
       "img": "/img/exterior.jpg"
     }
   ],
-  "fees": [
-    {
-      "item": "스케일링(비급여)",
-      "price": "60,000원"
-    },
-    {
-      "item": "레진 충전(1면)",
-      "price": "120,000원"
-    },
-    {
-      "item": "신경치료(1회)",
-      "price": "80,000원"
-    },
-    {
-      "item": "크라운(지르코니아)",
-      "price": "550,000원"
-    },
-    {
-      "item": "임플란트 상담",
-      "price": "무료"
-    },
-    {
-      "item": "불소 도포",
-      "price": "40,000원"
-    }
-  ],
-  "feesUpdatedAt": "게시 예정",
   "directions": {
     "parking": [
       "건물 지하 주차장",
@@ -190,11 +259,30 @@
   "theme": "dental",
   "seo": {
     "title": "○○치과의원 | ○○동 치과·충치·스케일링",
-    "desc": "치과 진료시간, 오시는 길, 진료 항목, 비급여 진료비를 안내합니다."
+    "desc": "치과 진료시간, 오시는 길, 의료진, 진료 항목을 안내합니다."
   },
   "preview": {
     "expiresAt": "2026-12-15T02:00:00+09:00",
     "sample": true
   },
-  "feesNote": "금액은 예시이며, 병원 고지 후 확정됩니다."
+  "photos": {
+    "hero": "/img/dental-chair.jpg",
+    "items": [
+      {
+        "name": "진료실",
+        "desc": "체어 3대 · 파노라마",
+        "img": "/img/dental-orange.jpg"
+      },
+      {
+        "name": "접수·수납",
+        "desc": "접수 데스크",
+        "img": "/img/dental-desk.jpg"
+      },
+      {
+        "name": "대기 공간",
+        "desc": "창가 좌석",
+        "img": "/img/space-tree.jpg"
+      }
+    ]
+  }
 }

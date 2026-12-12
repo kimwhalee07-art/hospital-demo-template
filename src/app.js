@@ -190,10 +190,76 @@
     setTimeout(function () { track("time_30s", { sample_id: cfg.id }); }, 30000);
   }
 
+
+  /* ---------------- 의료진 캐러셀 ---------------- */
+  function initCarousels() {
+    document.querySelectorAll("[data-carousel]").forEach(function (root) {
+      var track = root.querySelector(".doc-track");
+      var prev = root.querySelector("[data-carousel-prev]");
+      var next = root.querySelector("[data-carousel-next]");
+      var dotsBox = root.querySelector("[data-carousel-dots]");
+      if (!track) return;
+
+      function step() {
+        var card = track.querySelector(".doc-card");
+        if (!card) return track.clientWidth;
+        var gap = parseFloat(getComputedStyle(track).columnGap || "10") || 10;
+        return card.getBoundingClientRect().width + gap;
+      }
+      function pages() {
+        return Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / step()) + 1);
+      }
+      function buildDots() {
+        if (!dotsBox) return;
+        dotsBox.innerHTML = "";
+        for (var i = 0; i < pages(); i++) {
+          var b = document.createElement("button");
+          b.className = "doc-dot" + (i === 0 ? " on" : "");
+          b.type = "button";
+          b.setAttribute("aria-label", (i + 1) + "번째 의료진으로 이동");
+          (function (idx) {
+            b.addEventListener("click", function () { stopAuto(); track.scrollTo({ left: idx * step(), behavior: "smooth" }); });
+          })(i);
+          dotsBox.appendChild(b);
+        }
+      }
+      function sync() {
+        var i = Math.round(track.scrollLeft / step());
+        if (dotsBox) {
+          Array.prototype.forEach.call(dotsBox.children, function (d, k) { d.classList.toggle("on", k === i); });
+        }
+        if (prev) prev.disabled = track.scrollLeft <= 4;
+        if (next) next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      }
+      var timer = null;
+      function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(function () {
+          var max = track.scrollWidth - track.clientWidth;
+          if (track.scrollLeft >= max - 4) track.scrollTo({ left: 0, behavior: "smooth" });
+          else track.scrollBy({ left: step(), behavior: "smooth" });
+        }, 4800);
+      }
+      if (prev) prev.addEventListener("click", function () { stopAuto(); track.scrollBy({ left: -step(), behavior: "smooth" }); });
+      if (next) next.addEventListener("click", function () { stopAuto(); track.scrollBy({ left: step(), behavior: "smooth" }); });
+      track.addEventListener("scroll", sync, { passive: true });
+      ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+        track.addEventListener(ev, stopAuto, { passive: true });
+      });
+      window.addEventListener("resize", function () { buildDots(); sync(); });
+      buildDots();
+      sync();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia("(hover: none)").matches || window.innerWidth < 760) startAuto();
+    });
+  }
+
   function boot() {
     paintStatus();
     onScroll();
     initReveal();
+    initCarousels();
     initEngagement();
     // 상태 배지는 1분마다 다시 계산
     setInterval(paintStatus, 60000);

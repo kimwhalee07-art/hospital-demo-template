@@ -64,6 +64,8 @@ ICONS = {
     "close": '<path d="m6 6 12 12M18 6 6 18"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "plus": '<path d="M12 5.5v13M5.5 12h13"/>',
+    "chev-left": '<path d="M14.5 6 9 12l5.5 6"/>',
+    "chev-right": '<path d="M9.5 6 15 12l-5.5 6"/>',
     "camera": '<path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v9.5H4z"/><circle cx="12" cy="13" r="3.2"/>',
 }
 
@@ -176,17 +178,18 @@ def sec_header(doc):
   <a href="#specialty"><span>진료과목</span><em>증상으로 찾기</em></a>
   <a href="#doctor"><span>의료진</span><em>진료하는 사람</em></a>
   <a href="#location"><span>오시는 길</span><em>주차 · 지하철</em></a>
-  <a href="#fees"><span>비급여 안내</span><em>항목 · 금액</em></a>
   <a href="#faq"><span>자주 묻는 질문</span><em>예약 · 준비물</em></a>
 </nav>'''
 
 
 def sec_hero(doc, now):
     st, label, sub = status_at(doc, now)
+    hero = doc.get("photos", {}).get("hero", "")
     return f'''
 <section class="hero" id="top">
-  <span class="ring ring-a" aria-hidden="true"></span>
-  <span class="ring ring-b" aria-hidden="true"></span>
+  <div class="hero-media">
+    <img src="{esc(hero)}?v={ASSET_V}" alt="{esc(doc["name"])} 내부 전경" fetchpriority="high" decoding="async">
+  </div>
   <div class="hero-inner">
     <p class="hero-label">{esc(doc["typeLabel"])}</p>
     <div class="status" data-status data-state="{st}">
@@ -273,50 +276,35 @@ def sec_specialty(doc):
 
 
 def sec_doctor(doc):
-    out = ""
-    for d in doc["doctors"]:
-        if d.get("pending"):
-            out += f'''
-  <div class="doctor pending reveal">
-    <div class="doctor-photo ph" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"
-           stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="9" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5.2 6.5-5.2s5.7 1.8 6.5 5.2"/>
-      </svg>
-      <span>사진</span>
-    </div>
-    <div>
-      <p class="doctor-name">의료진 정보 등록 대기 중</p>
-      <p class="doctor-title">이름 · 자격 · 약력 · 프로필 사진</p>
-      <ul class="doctor-bio">
-        <li>이름 — 병원 자료 전달 후 반영</li>
-        <li>자격 — 병원 자료 전달 후 반영</li>
-        <li>약력 — 병원 자료 전달 후 반영</li>
-      </ul>
-      <p class="pending-note">{esc(d.get("reason", ""))}</p>
-    </div>
-  </div>'''
-            continue
-        bio = "".join("<li>%s</li>" % esc(b) for b in d["bio"])
-        tags = "".join('<span class="tag">%s</span>' % esc(t) for t in d["tags"])
-        out += f'''
-  <div class="doctor reveal">
-    <img class="doctor-photo" src="{esc(d["photo"])}?v={ASSET_V}" alt="{esc(d["name"])} {esc(d["title"])} 사진"
-         width="320" height="400" loading="lazy" decoding="async">
-    <div>
-      <p class="doctor-name">{esc(d["name"])}<em>{esc(doc["typeLabel"])}</em></p>
-      <p class="doctor-title">{esc(d["title"])}</p>
-      <ul class="doctor-bio">{bio}</ul>
-      <div class="tags">{tags}</div>
-    </div>
-  </div>'''
+    cards = ""
+    for i, d in enumerate(doc["doctors"]):
+        career = " / ".join(esc(c) for c in d["career"])
+        cards += f'''
+    <article class="doc-card" role="listitem">
+      <img class="doc-photo" src="{esc(d["img"])}?v={ASSET_V}" alt="{esc(d["name"])} {esc(d["role"])} 프로필 사진"
+           width="600" height="750" loading="lazy" decoding="async">
+      <div class="doc-body">
+        <p class="doc-role">{esc(d["role"])}</p>
+        <p class="doc-name">{esc(d["name"])}</p>
+        <p class="doc-spec">{esc(d["specialty"])}</p>
+        <p class="doc-career">{career}</p>
+      </div>
+    </article>'''
+    total = len(doc["doctors"])
     return f'''
 <section class="section" id="doctor">
   <div class="sec-head reveal">
     <p class="eyebrow">진료하는 의사</p>
-    <h2>진료하는 사람</h2>
-    <p>의료진 소개는 병원에서 받은 자료로만 채웁니다.<br>아직 받지 못한 항목은 비워 두었습니다.</p>
-  </div>{out}
+    <h2>의료진 {total}명</h2>
+    <p>대표원장부터 진료의까지, 과별로 직접 진료합니다.<br>좌우로 넘겨 보세요.</p>
+  </div>
+  <div class="doc-carousel reveal" data-carousel>
+    <div class="doc-track" role="list" aria-label="의료진 목록">{cards}
+    </div>
+    <button class="doc-arrow prev" type="button" data-carousel-prev aria-label="이전 의료진">{icon("chev-left")}</button>
+    <button class="doc-arrow next" type="button" data-carousel-next aria-label="다음 의료진">{icon("chev-right")}</button>
+    <div class="doc-dots" data-carousel-dots aria-hidden="true"></div>
+  </div>
 </section>'''
 
 
@@ -333,10 +321,10 @@ def sec_philosophy(doc):
 
 def sec_facilities(doc):
     figs = ""
-    for f in doc["facilities"]:
+    for f in doc.get("photos", {}).get("items", []):
         figs += f'''
   <figure class="fac">
-    <div class="fac-ph">{icon("camera")}<span>사진 등록 대기</span></div>
+    <img src="{esc(f["img"])}?v={ASSET_V}" alt="{esc(f["name"])} — {esc(f["desc"])}" loading="lazy" decoding="async">
     <figcaption><b>{esc(f["name"])}</b><span>{esc(f["desc"])}</span></figcaption>
   </figure>'''
     return f'''
@@ -344,7 +332,7 @@ def sec_facilities(doc):
   <div class="sec-head reveal">
     <p class="eyebrow">시설</p>
     <h2>공간과 장비</h2>
-    <p>시설 사진은 병원에서 받은 뒤 이 자리에 들어갑니다.<br>사진과 설명을 함께 넣으면 됩니다.</p>
+    <p>대기 공간부터 진료실까지, 실제 공간 사진입니다.<br>좌우로 넘겨 보세요.</p>
   </div>
   <div class="fac-row reveal">{figs}
   </div>
@@ -386,31 +374,6 @@ def sec_location(doc):
 </section>'''
 
 
-def sec_fees(doc):
-    rows = "".join(
-        '<tr><th scope="row">%s</th><td>%s</td></tr>' % (esc(f["item"]), esc(f["price"]))
-        for f in doc["fees"]
-    )
-    return f'''
-<section class="section" id="fees">
-  <div class="sec-head reveal">
-    <p class="eyebrow">게시 항목</p>
-    <h2>비급여 진료비</h2>
-    <p>건강보험이 적용되지 않는 항목의 금액입니다.
-       <span class="inline-pending">금액 예시</span></p>
-  </div>
-  <div class="fees reveal">
-    <table>
-      <caption class="sr-only">비급여 진료비 항목과 금액</caption>
-      <tbody>{rows}</tbody>
-    </table>
-    <p class="fees-foot">
-      게시일 {esc(doc["feesUpdatedAt"])} · {esc(doc.get("feesNote", ""))}
-    </p>
-  </div>
-</section>'''
-
-
 def sec_faq(doc):
     items = ""
     for i, f in enumerate(doc["faq"]):
@@ -446,7 +409,6 @@ def sec_footer(doc):
       </dl>
       <div class="f-links">
         <a href="#" data-lock="policy">개인정보처리방침</a>
-        <a href="#fees">비급여 진료비</a>
         <a href="#location">오시는 길</a>
       </div>
     </div>
@@ -454,10 +416,10 @@ def sec_footer(doc):
       <p class="f-note">
         본 페이지는 홈페이지 제작 <b>시안</b>이며 실제 의료기관의 광고가 아닙니다.
         상호·주소·전화번호·진료시간·인원·수치는 레이아웃 확인을 위한 예시로, 실제 정보와 다릅니다.
-        의료법 제56조·제57조에 따라 치료 후기, 전후 사진, 비급여 할인, 최상급 표현은 사용하지 않았습니다.
+        의료법 제56조·제57조에 따라 치료 후기, 전후 사진, 할인, 최상급 표현은 사용하지 않았습니다.
       </p>
       <div class="badges">
-        <span>비급여 진료비 게시</span>
+        <span>진료시간 안내</span>
         <span>개인정보 최소 수집</span>
         <span>샘플 데이터</span>
       </div>
@@ -564,7 +526,6 @@ def render(doc, now):
 {sec_philosophy(doc)}
 {sec_facilities(doc)}
 {sec_location(doc)}
-{sec_fees(doc)}
 {sec_faq(doc)}
 </main>
 {sec_footer(doc)}
