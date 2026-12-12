@@ -99,6 +99,8 @@ def day_slots(doc, day):
         return (hm(o) + "–" + hm(c), "—", "—")
     if o >= le:                      # 오후만 진료
         return ("—", "—", hm(o) + "–" + hm(c))
+    if c <= le:                      # 점심이 끝나면 진료 종료 (토요일 14:00 등)
+        return (hm(o) + "–" + hm(ls), hm(ls) + "–" + hm(le), "—")
     return (hm(o) + "–" + hm(ls), hm(ls) + "–" + hm(le), hm(le) + "–" + hm(c))
 
 
