@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""원본 사진 → 웹용 크롭/압축 + 정적 지도 생성 (OpenStreetMap 타일)"""
+"""정적 지도 생성 (OpenStreetMap 타일) + 보조 이미지 도구
+
+사진은 병원에서 받은 실제 사진만 씁니다. 이 스크립트는 지도 이미지만 만듭니다.
+  python3 scripts/prepare_assets.py
+"""
 import json
 import math
 import os
@@ -16,13 +20,12 @@ UA = "ClinicDemoTemplate/1.0 (contact: kimwhalee07@gmail.com)"
 
 def crop_to(im, ratio, focus_x=0.5, focus_y=0.5):
     w, h = im.size
-    target = ratio
-    if w / h > target:
-        nw = int(h * target)
+    if w / h > ratio:
+        nw = int(h * ratio)
         left = int((w - nw) * focus_x)
         box = (left, 0, left + nw, h)
     else:
-        nh = int(w / target)
+        nh = int(w / ratio)
         top = int((h - nh) * focus_y)
         box = (0, top, w, top + nh)
     return im.crop(box)
@@ -33,7 +36,7 @@ def save(im, name, width, quality=78):
     im = im.resize((width, h), Image.LANCZOS)
     path = os.path.join(SRC, name)
     im.convert("RGB").save(path, "JPEG", quality=quality, optimize=True, progressive=True)
-    print("%-34s %4dx%-4d %6.1fKB" % (name, im.size[0], im.size[1], os.path.getsize(path) / 1024))
+    print("%-30s %4dx%-4d %6.1fKB" % (name, im.size[0], im.size[1], os.path.getsize(path) / 1024))
 
 
 def tile_xy(lat, lon, z):
@@ -55,50 +58,27 @@ def fetch_tile(z, x, y):
     return Image.open(tmp).convert("RGB")
 
 
-def build_map(slug, lat, lon, zoom, name):
+def build_map(slug, lat, lon, zoom):
     x, y = tile_xy(lat, lon, zoom)
     cols, rows = 4, 3
     sheet = Image.new("RGB", (256 * cols, 256 * rows), "#eef1f0")
     for dx in range(cols):
         for dy in range(rows):
             try:
-                t = fetch_tile(zoom, x - 1 + dx, y - 1 + dy)
-                sheet.paste(t, (dx * 256, dy * 256))
+                sheet.paste(fetch_tile(zoom, x - 1 + dx, y - 1 + dy), (dx * 256, dy * 256))
             except Exception as e:  # noqa
                 print("tile fail", slug, dx, dy, e)
-    # 중심을 기준으로 16:10 크롭 (핀은 CSS로 올림)
-    sheet = crop_to(sheet, 16 / 10, 0.5, 0.5)
+    sheet = crop_to(sheet, 16 / 10)
     save(sheet, "map-%s.jpg" % slug, 960, 82)
 
 
 def main():
-    with open(os.path.join(CFG, "sample-01.json"), encoding="utf-8") as f:
-        d1 = json.load(f)
-    with open(os.path.join(CFG, "sample-02.json"), encoding="utf-8") as f:
-        d2 = json.load(f)
-    with open(os.path.join(CFG, "sample-03.json"), encoding="utf-8") as f:
-        d3 = json.load(f)
-
-    for theme in ("internal", "dental", "hanbang"):
-        im = Image.open(os.path.join(SRC, "hero-%s.jpg" % theme))
-        tall = crop_to(im, 4 / 4.7)
-        save(tall, "hero-%s-tall.jpg" % theme, 880, 74)
-        wide = crop_to(im, 16 / 8.4)
-        save(wide, "hero-%s-wide.jpg" % theme, 1440, 74)
-        og = crop_to(im, 1200 / 630)
-        save(og, "og-sample-%s.jpg" % {"internal": "01", "dental": "02", "hanbang": "03"}[theme], 1200, 75)
-
-    # 의료진 사진은 병원 제공 자료만 사용합니다 (임의 인물 사진 생성 금지)
-
-    for fn in ("facility-exam", "facility-wait", "facility-hanbang", "exterior"):
-        im = Image.open(os.path.join(SRC, fn + ".jpg"))
-        save(crop_to(im, 4 / 3), fn + ".jpg", 720, 76)
-    # 내과 시설 사진 하나는 히어로 재사용 → 별도 크롭
-    im = Image.open(os.path.join(SRC, "hero-internal.jpg"))
-    save(crop_to(im, 4 / 3), "facility-room.jpg", 720, 76)
-
-    for doc in (d1, d2, d3):
-        build_map(doc["slug"], doc["geo"]["lat"], doc["geo"]["lng"], doc.get("mapZoom", 16), doc["name"])
+    for fn in sorted(os.listdir(CFG)):
+        if not fn.endswith(".json"):
+            continue
+        with open(os.path.join(CFG, fn), encoding="utf-8") as f:
+            doc = json.load(f)
+        build_map(doc["slug"], doc["geo"]["lat"], doc["geo"]["lng"], doc.get("mapZoom", 16))
 
 
 if __name__ == "__main__":

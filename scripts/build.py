@@ -64,6 +64,7 @@ ICONS = {
     "close": '<path d="m6 6 12 12M18 6 6 18"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "plus": '<path d="M12 5.5v13M5.5 12h13"/>',
+    "camera": '<path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v9.5H4z"/><circle cx="12" cy="13" r="3.2"/>',
 }
 
 
@@ -182,24 +183,20 @@ def sec_hero(doc, now):
     st, label, sub = status_at(doc, now)
     return f'''
 <section class="hero" id="top">
-  <div class="hero-media">
-    <picture>
-      <source media="(min-width: 760px)" srcset="/img/hero-{doc["theme"]}-wide.jpg?v={ASSET_V}" width="1440" height="755">
-      <img src="/img/hero-{doc["theme"]}-tall.jpg?v={ASSET_V}" alt="{esc(doc["name"])} 내부 전경"
-           width="880" height="1034" fetchpriority="high" decoding="async">
-    </picture>
-  </div>
+  <span class="ring ring-a" aria-hidden="true"></span>
+  <span class="ring ring-b" aria-hidden="true"></span>
   <div class="hero-inner">
+    <p class="hero-label">{esc(doc["typeLabel"])}</p>
     <div class="status" data-status data-state="{st}">
       <span class="dot"></span><span data-status-label>{esc(label)}</span>
     </div>
     <h1><span>{esc(doc["heroLine1"])}</span><span>{esc(doc["heroLine2"])}</span></h1>
     <p class="hero-sub">{esc(doc["tagline"])}</p>
     <div class="hero-cta">
-      <button class="btn btn-primary" type="button" data-lock="call">
+      <button class="btn btn-light" type="button" data-lock="call">
         {icon("phone", "ico")}전화하기
       </button>
-      <button class="btn btn-ghost" type="button" data-lock="book">
+      <button class="btn btn-outline-light" type="button" data-lock="book">
         {icon("calendar", "ico")}예약하기
       </button>
     </div>
@@ -264,7 +261,7 @@ def sec_specialty(doc):
     return f'''
 <section class="section" id="specialty">
   <div class="sec-head reveal">
-    <p class="eyebrow">Symptoms</p>
+    <p class="eyebrow">증상으로 찾기</p>
     <h2>이런 증상으로<br>찾아오십니다</h2>
     <p>증상 이름 그대로 보시면 됩니다. 진료 후 필요한 검사는 그 자리에서 안내합니다.</p>
   </div>
@@ -314,9 +311,9 @@ def sec_doctor(doc):
     return f'''
 <section class="section" id="doctor">
   <div class="sec-head reveal">
-    <p class="eyebrow">Doctor</p>
+    <p class="eyebrow">진료하는 의사</p>
     <h2>진료하는 사람</h2>
-    <p>의료진 정보는 병원이 제공한 자료만 넣습니다.<br>아직 받지 못한 항목은 비워 두었습니다.</p>
+    <p>의료진 소개는 병원에서 받은 자료로만 채웁니다.<br>아직 받지 못한 항목은 비워 두었습니다.</p>
   </div>{out}
 </section>'''
 
@@ -337,15 +334,15 @@ def sec_facilities(doc):
     for f in doc["facilities"]:
         figs += f'''
   <figure class="fac">
-    <img src="{esc(f["img"])}?v={ASSET_V}" alt="{esc(f["name"])} — {esc(f["desc"])}" loading="lazy" decoding="async">
+    <div class="fac-ph">{icon("camera")}<span>사진 등록 대기</span></div>
     <figcaption><b>{esc(f["name"])}</b><span>{esc(f["desc"])}</span></figcaption>
   </figure>'''
     return f'''
 <section class="section" id="facility">
   <div class="sec-head reveal">
-    <p class="eyebrow">Facilities</p>
+    <p class="eyebrow">시설</p>
     <h2>공간과 장비</h2>
-    <p>지금은 예시 이미지입니다. 실제 시설 사진으로 교체됩니다.<br>우측으로 넘겨 보세요.</p>
+    <p>시설 사진은 병원에서 받은 뒤 이 자리에 들어갑니다.<br>사진과 설명을 함께 넣으면 됩니다.</p>
   </div>
   <div class="fac-row reveal">{figs}
   </div>
@@ -358,7 +355,7 @@ def sec_location(doc):
     return f'''
 <section class="section" id="location">
   <div class="sec-head reveal">
-    <p class="eyebrow">Location</p>
+    <p class="eyebrow">주차 · 대중교통</p>
     <h2>오시는 길</h2>
   </div>
   <div class="loc-grid">
@@ -395,7 +392,7 @@ def sec_fees(doc):
     return f'''
 <section class="section" id="fees">
   <div class="sec-head reveal">
-    <p class="eyebrow">Non-covered</p>
+    <p class="eyebrow">게시 항목</p>
     <h2>비급여 진료비</h2>
     <p>건강보험이 적용되지 않는 항목의 금액입니다.
        <span class="inline-pending">금액 예시</span></p>
@@ -423,7 +420,7 @@ def sec_faq(doc):
     return f'''
 <section class="section" id="faq">
   <div class="sec-head reveal">
-    <p class="eyebrow">FAQ</p>
+    <p class="eyebrow">예약 전 확인</p>
     <h2>자주 묻는 질문</h2>
     <p>전화 전에 확인하시면 대기 시간을 줄일 수 있습니다.</p>
   </div>
@@ -489,8 +486,8 @@ def sec_modal(doc):
   <div class="modal-card">
     <div class="modal-ico">{icon("lock", "ico")}</div>
     <h3 id="lock-title">정식 오픈 시 활성화되는 버튼입니다</h3>
-    <p>지금은 시안이라 전화·예약·길찾기가 잠겨 있습니다.
-       실제 번호와 예약 주소는 정식 오픈 때 연결되며, 그 전까지는 이 페이지에 담기지 않습니다.</p>
+    <p>시안 상태라 전화·예약·길찾기가 열리지 않습니다.
+       정식 오픈을 하면 실제 번호와 예약 주소로 연결됩니다.</p>
     <div class="modal-actions">
       <button class="btn btn-primary" type="button" data-modal-close data-modal-focus>확인했습니다</button>
       <button class="btn btn-ghost" type="button" data-modal-close>닫기</button>
@@ -551,7 +548,6 @@ def render(doc, now):
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 {serif}<link rel="stylesheet" href="/styles.css?v={css_v}">
-<link rel="preload" as="image" href="/img/hero-{theme}-tall.jpg?v={ASSET_V}" fetchpriority="high">
 <script type="application/ld+json">{json_ld(doc)}</script>
 </head>
 <body>
@@ -582,10 +578,15 @@ def render(doc, now):
 def render_gallery(docs):
     cards = ""
     swatches = {"internal": "#0B4F6C", "dental": "#1D6FB8", "hanbang": "#5F6D43"}
+    GRADS = {
+        "internal": "linear-gradient(155deg,#136a89,#0B4F6C 55%,#07303f)",
+        "dental": "linear-gradient(155deg,#2f86cf,#1D6FB8 55%,#104869)",
+        "hanbang": "linear-gradient(155deg,#7a8a58,#5F6D43 55%,#3c462a)",
+    }
     for d in docs:
         cards += f'''
     <a class="g-card" href="/{d["slug"]}/">
-      <div class="g-thumb" style="background-image:url('/img/hero-{d["theme"]}-wide.jpg?v={ASSET_V}')"></div>
+      <div class="g-thumb" style="background:{GRADS.get(d["theme"], "#0B4F6C")}"><b>{esc(d["name"])}</b></div>
       <div class="g-body">
         <span class="g-type" style="color:{swatches.get(d["theme"], "#0B4F6C")}">{esc(d["typeLabel"])}</span>
         <b>{esc(d["name"])}</b>
@@ -613,7 +614,8 @@ def render_gallery(docs):
   .g-card{{background:#111B21;border:1px solid #1E2B33;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;
           transition:transform .2s ease,border-color .2s ease}}
   .g-card:hover{{transform:translateY(-3px);border-color:#33474F}}
-  .g-thumb{{height:170px;background-size:cover;background-position:center}}
+  .g-thumb{{height:170px;display:grid;place-items:center;color:#fff}}
+  .g-thumb b{{font-size:19px;letter-spacing:-.02em;font-weight:700;opacity:.92}}
   .g-body{{padding:16px 18px 18px;display:grid;gap:5px}}
   .g-type{{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}}
   .g-body b{{font-size:17px;letter-spacing:-.02em}}
