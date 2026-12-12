@@ -125,11 +125,11 @@ def hours_row(doc, idx):
         if val in ("휴진", "—"):
             cls = "off" if val == "휴진" else "muted"
             cells.append('<td class="%s">%s</td>' % (cls, val))
-        elif idx == 1:
-            cells.append('<td class="lunchcell">%s</td>' % esc(val))
         else:
             a, _, b = val.partition("–")
-            cells.append('<td><span class="t1">%s</span><span class="t2">–%s</span></td>' % (esc(a), esc(b)))
+            cls = ' class="lunchcell"' if idx == 1 else ""
+            cells.append('<td%s><span class="t1">%s</span><span class="t2">–%s</span></td>'
+                         % (cls, esc(a), esc(b)))
     return "".join(cells)
 
 
@@ -154,6 +154,9 @@ def sec_header(doc):
     </span>
   </a>
   <div class="head-actions">
+    <button class="icon-btn m-only" type="button" data-lock="call" aria-label="전화하기">
+      {icon("phone", "ico")}
+    </button>
     <button class="head-call" type="button" data-lock="call">
       {icon("phone", "ico")}{esc(doc["phone"])}
     </button>
@@ -349,7 +352,7 @@ def sec_facilities(doc):
 
 def sec_location(doc):
     d = doc["directions"]
-    parking = "".join("<small>%s</small>" % esc(p) for p in d["parking"])
+    parking = "".join("<small>%s</small>" % esc(p) for p in d["parking"][1:])
     return f'''
 <section class="section" id="location">
   <div class="sec-head reveal">
@@ -636,8 +639,10 @@ def render_gallery(docs):
 '''
 
 
-def render_frame():
-    """390px 모바일 화면 확인용 프레임 (검수·스크린샷용)."""
+def render_frame(scale=1):
+    """390px 모바일 화면 확인용 프레임 (검수·스크린샷용). scale=2면 두 배 확대."""
+    w = 390 * scale
+    z = str(scale)
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -647,8 +652,9 @@ def render_frame():
 <title>390px 미리보기</title>
 <style>
   html,body{margin:0;background:#dfe6ea}
-  body{width:390px}
-  iframe{display:block;width:390px;border:0;margin:0;background:#fff}
+  body{width:WIDTHpx}
+  iframe{display:block;width:390px;border:0;margin:0;background:#fff;
+         transform-origin:top left;transform:scale(ZOOM)}
 </style>
 </head>
 <body>
@@ -657,12 +663,12 @@ def render_frame():
   var q = new URLSearchParams(location.search);
   var f = document.getElementById('f');
   f.src = q.get('p') || '/sample-01/';
-  f.height = q.get('h') || '4200';
-  f.width = q.get('w') || '390';
-  if (f.width !== '390') { f.style.width = f.width + 'px'; document.body.style.width = f.width + 'px'; }
+  var h = parseInt(q.get('h') || '4200', 10);
+  f.height = h;
+  f.style.height = (h * ZOOM) + 'px';
 </script>
 </body>
-</html>'''
+</html>'''.replace('WIDTH', str(w)).replace('ZOOM', z)
 
 
 def render_404():
@@ -742,6 +748,9 @@ def build(only=None):
     with open(os.path.join(DIST, "_samples.json"), "w", encoding="utf-8") as f:
         json.dump(samples, f, ensure_ascii=False, indent=2)
 
+    os.makedirs(os.path.join(DIST, "qa", "zoom"), exist_ok=True)
+    with open(os.path.join(DIST, "qa", "zoom", "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_frame(2))
     os.makedirs(os.path.join(DIST, "qa"), exist_ok=True)
     with open(os.path.join(DIST, "qa", "index.html"), "w", encoding="utf-8") as f:
         f.write(render_frame())

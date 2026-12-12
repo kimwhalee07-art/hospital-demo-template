@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>390px 미리보기</title>
+<style>
+  html,body{margin:0;background:#dfe6ea}
+  body{width:780px}
+  iframe{display:block;width:390px;border:0;margin:0;background:#fff;
+         transform-origin:top left;transform:scale(2)}
+</style>
+</head>
+<body>
+<iframe id="f" height="4200" title="미리보기"></iframe>
+<script>
+  var q = new URLSearchParams(location.search);
+  var f = document.getElementById('f');
+  f.src = q.get('p') || '/sample-01/';
+  var h = parseInt(q.get('h') || '4200', 10);
+  f.height = h;
+  f.style.height = (h * 2) + 'px';
+</script>
+</body>
+</html>

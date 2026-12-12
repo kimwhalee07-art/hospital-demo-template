@@ -115,6 +115,8 @@ table { border-collapse: collapse; width: 100%; }
   transition: background .18s ease;
 }
 .icon-btn:hover { background: var(--surface); }
+.icon-btn.m-only { display: grid; }
+@media (min-width: 760px) { .icon-btn.m-only { display: none; } }
 .icon-btn svg { width: 20px; height: 20px; }
 .head-call {
   display: none; align-items: center; gap: 6px;
@@ -172,11 +174,11 @@ table { border-collapse: collapse; width: 100%; }
 .hero h1 span { display: block; }
 .hero-sub { font-size: 13.5px; color: rgba(255,255,255,.78); line-height: 1.55; max-width: 30ch; }
 .hero-watermark {
-  position: absolute; right: 12px; bottom: 12px; z-index: 3;
-  font-size: 10px; letter-spacing: .06em; color: rgba(255,255,255,.62);
-  border: 1px solid rgba(255,255,255,.28); border-radius: 6px;
-  padding: 3px 7px; background: rgba(10,22,28,.24);
-  backdrop-filter: blur(2px);
+  position: absolute; right: 10px; top: 10px; z-index: 3;
+  font-size: 10px; letter-spacing: .04em; color: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.34); border-radius: 6px;
+  padding: 3px 7px; background: rgba(10,22,28,.42);
+  backdrop-filter: blur(4px);
 }
 
 /* status badge */
@@ -222,9 +224,11 @@ table { border-collapse: collapse; width: 100%; }
 .hours-table td { color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .hours-table td.off { color: var(--warn); font-size: 10.5px; }
 .hours-table td.muted { color: #B6C1C8; }
-.hours-table td.lunchcell { color: var(--warn); font-size: 10px; letter-spacing: -.03em; padding: 6px 0; }
+.hours-table td.lunchcell { font-size: 10px; letter-spacing: -.03em; padding: 7px 0; }
 .hours-table .t1 { display: block; font-size: 10.5px; line-height: 1.25; }
 .hours-table .t2 { display: block; font-size: 10px; line-height: 1.2; color: var(--ink-muted); }
+.hours-table .lunchcell .t1 { font-size: 10px; color: var(--warn); }
+.hours-table .lunchcell .t2 { font-size: 9.5px; color: var(--warn); opacity: .8; }
 .hours-table col.is-today { background: color-mix(in srgb, var(--primary) 6%, transparent); }
 .hours-table thead th.is-today { color: var(--primary); }
 .hours-table thead th.is-today::before {

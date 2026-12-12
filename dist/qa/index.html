@@ -8,7 +8,8 @@
 <style>
   html,body{margin:0;background:#dfe6ea}
   body{width:390px}
-  iframe{display:block;width:390px;border:0;margin:0;background:#fff}
+  iframe{display:block;width:390px;border:0;margin:0;background:#fff;
+         transform-origin:top left;transform:scale(1)}
 </style>
 </head>
 <body>
@@ -17,9 +18,9 @@
   var q = new URLSearchParams(location.search);
   var f = document.getElementById('f');
   f.src = q.get('p') || '/sample-01/';
-  f.height = q.get('h') || '4200';
-  f.width = q.get('w') || '390';
-  if (f.width !== '390') { f.style.width = f.width + 'px'; document.body.style.width = f.width + 'px'; }
+  var h = parseInt(q.get('h') || '4200', 10);
+  f.height = h;
+  f.style.height = (h * 1) + 'px';
 </script>
 </body>
 </html>
