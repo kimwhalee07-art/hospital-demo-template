@@ -782,8 +782,11 @@ def build(only=None):
 
     os.makedirs(os.path.join(DIST, "qa", "zoom"), exist_ok=True)
     os.makedirs(os.path.join(DIST, "qa", "m"), exist_ok=True)
+    os.makedirs(os.path.join(DIST, "qa", "raw"), exist_ok=True)
     with open(os.path.join(DIST, "qa", "m", "index.html"), "w", encoding="utf-8") as f:
         f.write(render_mframe(1.25))
+    with open(os.path.join(DIST, "qa", "raw", "index.html"), "w", encoding="utf-8") as f:
+        f.write(render_mframe(1))
     with open(os.path.join(DIST, "qa", "zoom", "index.html"), "w", encoding="utf-8") as f:
         f.write(render_frame(2))
     os.makedirs(os.path.join(DIST, "qa"), exist_ok=True)
