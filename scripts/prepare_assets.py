@@ -57,15 +57,16 @@ def fetch_tile(z, x, y):
 
 def build_map(slug, lat, lon, zoom, name):
     x, y = tile_xy(lat, lon, zoom)
-    sheet = Image.new("RGB", (512 * 2, 512 * 2), "#eef1f0")
-    for dx in (0, 1):
-        for dy in (0, 1):
+    cols, rows = 4, 3
+    sheet = Image.new("RGB", (256 * cols, 256 * rows), "#eef1f0")
+    for dx in range(cols):
+        for dy in range(rows):
             try:
-                t = fetch_tile(zoom, x + dx, y + dy)
-                sheet.paste(t, (dx * 512, dy * 512))
+                t = fetch_tile(zoom, x - 1 + dx, y - 1 + dy)
+                sheet.paste(t, (dx * 256, dy * 256))
             except Exception as e:  # noqa
                 print("tile fail", slug, dx, dy, e)
-    # 중심에 맞춰 크롭 (핀은 CSS로 올림)
+    # 중심을 기준으로 16:10 크롭 (핀은 CSS로 올림)
     sheet = crop_to(sheet, 16 / 10, 0.5, 0.5)
     save(sheet, "map-%s.jpg" % slug, 960, 82)
 
@@ -87,9 +88,7 @@ def main():
         og = crop_to(im, 1200 / 630)
         save(og, "og-sample-%s.jpg" % {"internal": "01", "dental": "02", "hanbang": "03"}[theme], 1200, 75)
 
-    for theme, fn in (("internal", "doctor-internal"), ("dental", "doctor-dental"), ("hanbang", "doctor-hanbang")):
-        im = Image.open(os.path.join(SRC, fn + ".jpg"))
-        save(crop_to(im, 4 / 5, 0.5, 0.34), fn + ".jpg", 320, 80)
+    # 의료진 사진은 병원 제공 자료만 사용합니다 (임의 인물 사진 생성 금지)
 
     for fn in ("facility-exam", "facility-wait", "facility-hanbang", "exterior"):
         im = Image.open(os.path.join(SRC, fn + ".jpg"))

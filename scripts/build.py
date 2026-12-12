@@ -364,7 +364,7 @@ def sec_location(doc):
       <div class="map-figure">
         <img src="/img/map-{doc["slug"]}.jpg" alt="{esc(doc["name"])} 위치 지도" loading="lazy" decoding="async">
         <span class="map-pin" aria-hidden="true"></span>
-        <span class="map-scale">지도: OpenStreetMap</span>
+        <span class="map-scale">예시 지도 · OpenStreetMap</span>
       </div>
       <div class="addr">
         <b>{esc(doc["address"])}</b>
