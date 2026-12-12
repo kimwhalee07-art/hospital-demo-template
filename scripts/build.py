@@ -20,6 +20,8 @@ try:
 except Exception:  # pragma: no cover
     KST = timezone(timedelta(hours=9))
 
+ASSET_V = "20261213b"
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG_DIR = os.path.join(ROOT, "config", "hospitals")
 SRC = os.path.join(ROOT, "src")
@@ -182,8 +184,8 @@ def sec_hero(doc, now):
 <section class="hero" id="top">
   <div class="hero-media">
     <picture>
-      <source media="(min-width: 760px)" srcset="/img/hero-{doc["theme"]}-wide.jpg" width="1440" height="755">
-      <img src="/img/hero-{doc["theme"]}-tall.jpg" alt="{esc(doc["name"])} 내부 전경"
+      <source media="(min-width: 760px)" srcset="/img/hero-{doc["theme"]}-wide.jpg?v={ASSET_V}" width="1440" height="755">
+      <img src="/img/hero-{doc["theme"]}-tall.jpg?v={ASSET_V}" alt="{esc(doc["name"])} 내부 전경"
            width="880" height="1034" fetchpriority="high" decoding="async">
     </picture>
   </div>
@@ -300,7 +302,7 @@ def sec_doctor(doc):
         tags = "".join('<span class="tag">%s</span>' % esc(t) for t in d["tags"])
         out += f'''
   <div class="doctor reveal">
-    <img class="doctor-photo" src="{esc(d["photo"])}" alt="{esc(d["name"])} {esc(d["title"])} 사진"
+    <img class="doctor-photo" src="{esc(d["photo"])}?v={ASSET_V}" alt="{esc(d["name"])} {esc(d["title"])} 사진"
          width="320" height="400" loading="lazy" decoding="async">
     <div>
       <p class="doctor-name">{esc(d["name"])}<em>{esc(doc["typeLabel"])}</em></p>
@@ -335,7 +337,7 @@ def sec_facilities(doc):
     for f in doc["facilities"]:
         figs += f'''
   <figure class="fac">
-    <img src="{esc(f["img"])}" alt="{esc(f["name"])} — {esc(f["desc"])}" loading="lazy" decoding="async">
+    <img src="{esc(f["img"])}?v={ASSET_V}" alt="{esc(f["name"])} — {esc(f["desc"])}" loading="lazy" decoding="async">
     <figcaption><b>{esc(f["name"])}</b><span>{esc(f["desc"])}</span></figcaption>
   </figure>'''
     return f'''
@@ -362,7 +364,7 @@ def sec_location(doc):
   <div class="loc-grid">
     <div class="map-card reveal">
       <div class="map-figure">
-        <img src="/img/map-{doc["slug"]}.jpg" alt="{esc(doc["name"])} 위치 지도" loading="lazy" decoding="async">
+        <img src="/img/map-{doc["slug"]}.jpg?v={ASSET_V}" alt="{esc(doc["name"])} 위치 지도" loading="lazy" decoding="async">
         <span class="map-pin" aria-hidden="true"></span>
         <span class="map-scale">예시 지도 · OpenStreetMap</span>
       </div>
@@ -544,12 +546,12 @@ def render(doc, now):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(doc["name"])} — 무료 시안 미리보기">
 <meta property="og:description" content="{esc(doc["tagline"])}">
-<meta property="og:image" content="/img/og-{doc["slug"]}.jpg">
+<meta property="og:image" content="/img/og-{doc["slug"]}.jpg?v={ASSET_V}">
 <meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 {serif}<link rel="stylesheet" href="/styles.css?v={css_v}">
-<link rel="preload" as="image" href="/img/hero-{theme}-tall.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero-{theme}-tall.jpg?v={ASSET_V}" fetchpriority="high">
 <script type="application/ld+json">{json_ld(doc)}</script>
 </head>
 <body>
@@ -583,7 +585,7 @@ def render_gallery(docs):
     for d in docs:
         cards += f'''
     <a class="g-card" href="/{d["slug"]}/">
-      <div class="g-thumb" style="background-image:url('/img/hero-{d["theme"]}-wide.jpg')"></div>
+      <div class="g-thumb" style="background-image:url('/img/hero-{d["theme"]}-wide.jpg?v={ASSET_V}')"></div>
       <div class="g-body">
         <span class="g-type" style="color:{swatches.get(d["theme"], "#0B4F6C")}">{esc(d["typeLabel"])}</span>
         <b>{esc(d["name"])}</b>
