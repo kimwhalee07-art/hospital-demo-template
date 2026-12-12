@@ -265,12 +265,12 @@
   },
   "previewRequests": true,
   "photos": {
-    "hero": "/img/space-tree.jpg",
+    "hero": "/img/space-waiting.jpg",
     "items": [
       {
         "name": "대기 공간",
         "desc": "창가 좌석 · 정수기",
-        "img": "/img/space-waiting.jpg"
+        "img": "/img/space-tree.jpg"
       },
       {
         "name": "진료 동선",
